@@ -210,28 +210,9 @@ caddy)
   step "Adding $domain to Caddy"
   f=$(caddyfile); [ -f "$f" ] || die "Caddy does not use a Caddyfile here; see 'Another web server' in SETUP.md"
   back=$(mktemp -d); cp -p "$f" "$back/main"; [ ! -f /etc/caddy/sharelink.caddy ] || cp -p /etc/caddy/sharelink.caddy "$back/site"
-  cat > /etc/caddy/sharelink.caddy <<END
-$domain {
-	$tls
-	request_body {
-		max_size 8KB
-	}
-	header {
-		Strict-Transport-Security "max-age=31536000"
-		-Server
-	}
-	@share path_regexp $paths
-	handle @share {
-		reverse_proxy $listen:$port {
-			header_up -Cookie
-			header_up -Authorization
-		}
-	}
-	handle {
-		respond 404
-	}
-}
-END
+  sh "$src/server/caddy-site.sh" "$f" "$domain" "$tls" "$paths" "$listen" "$port" > "$back/new" ||
+    die "Could not determine Caddy's web address. The site was left unchanged."
+  cat "$back/new" > /etc/caddy/sharelink.caddy
   chmod 644 /etc/caddy/sharelink.caddy
   grep -qxF "$import_line" "$f" || printf '\n%s\n' "$import_line" >> "$f"
   undo() {

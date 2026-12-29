@@ -67,7 +67,7 @@ sharelink setup install HOST --domain files.example.com
 | What `probe` found | What install does |
 |---|---|
 | Nothing on the web ports | Installs Caddy, which gets and renews the HTTPS certificate |
-| Caddy | Adds one site. Puts the old settings back if Caddy rejects it |
+| Caddy | Adds one site using the existing web address. For multiple bind addresses, use `--proxy none` and follow “Another web server” below. Puts the old settings back if Caddy rejects it |
 | nginx | Adds one site, and gets a certificate with certbot. The domain must already point here |
 | Anything else | Installs sharelink only. Continue with *Another web server* below |
 
