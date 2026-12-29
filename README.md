@@ -1,16 +1,25 @@
 # sharelink
 
-**Your AI agent makes a page. You get a link, on your own server.**
+**Your AI agent makes a page. You get a link, on your computer or your own server.**
 
 ![A design page opened from a link, with reply buttons under it](docs/example.png)
 
-Ask Claude Code or Codex for a mockup, a report or a plan, then say *"send me a link"*. Open it on your phone, or send it to someone. They can tap a reply, and your agent sees it.
+Ask Claude Code or Codex for a mockup, a report or a plan, then say *"send me a link"*. Readers can tap a reply, and your agent sees it.
 
-## Get started
+## Two ways to run it
 
-### On this computer only
+| | On your computer (localhost) | On your server |
+|---|---|---|
+| A link looks like | `http://127.0.0.1:8858/a6l2eoymipkf6-settings-page` | `https://files.yourdomain.com/a6l2eoymipkf6-settings-page` |
+| Who can open it | Only you, on this computer | Anyone you send it to, on any device |
+| You need | Nothing else | A Linux server you can log in to, and a domain name |
+| Good for | Reviewing what your agent made | Sending work to other people, or to your phone |
 
-No server or domain needed. Links open in the browser on this computer, and your agent sees your replies. Tell your agent:
+The commands and reply buttons are the same in both. You can start on your computer and add a server later. Links you already made stay on your computer.
+
+### On your computer
+
+Tell your agent:
 
 > Install sharelink from https://github.com/amirfish1/sharelink and run it on this computer only
 
@@ -21,25 +30,65 @@ git clone https://github.com/amirfish1/sharelink ~/.sharelink && sh ~/.sharelink
 ~/.local/bin/sharelink local
 ```
 
-You can add a server later. Links you already made stay on this computer.
+After a restart, links open again once sharelink is next used, or when you run `sharelink local`.
 
-### For links anyone can open
+### On your server, with your domain
 
-You need a Linux server you can log in to. Tell your agent:
+Tell your agent:
 
 > Set up sharelink on my server, following SETUP.md in https://github.com/amirfish1/sharelink
 
-It checks the server, explains what it will change, tells you which domain record to add, installs everything, and sends you a test link. If you don't have a domain, it can use a free address to try it out. [How setup works](SETUP.md)
+It checks the server and explains what it will change. The domain takes one step from you:
 
-## Ask for a link
+1. Pick a name under a domain you own, such as `files.yourdomain.com`. Your existing website and email are not affected.
+2. Where your domain is managed (GoDaddy, Cloudflare, Namecheap and so on), add the record your agent gives you. It looks like this, with your server's IP address:
 
-Installing adds a skill to Claude Code and Codex, so you can use plain words:
+   | Type | Name | Value |
+   |---|---|---|
+   | A | files | 203.0.113.5 |
+
+   On Cloudflare, also set it to "DNS only" (grey cloud).
+3. Tell your agent it's done. It checks the record, installs everything, turns on HTTPS and sends you a test link.
+
+No domain? It can use a free address so you can try it. Those links stop working if you move to a real domain later. [How setup works](SETUP.md)
+
+## Examples
+
+Installing adds a skill to Claude Code and Codex, so you ask in plain words. If your agent was already open when you installed it, start a new session. The links below use a server; on your computer they start with `http://127.0.0.1:8858`.
+
+**Look at something your agent made**
 
 > Make a mockup of the settings page and send me a link
 
-> Share this report with Kim, and add a "Looks good" button
+```
+https://files.yourdomain.com/a6l2eoymipkf6-settings-page
+```
 
-If your agent was already open when you installed it and doesn't know what you mean, start a new session. Agents without skills can use the [commands](#commands).
+**Ask someone to approve it**
+
+> Share this report with Kim, with "Looks good" and "Let's talk" buttons, and tell me what Kim says
+
+```
+https://files.yourdomain.com/l26xegdcqogeg-weekly-report
+```
+
+You send Kim the link. When Kim taps a button, your agent sees:
+
+```
+Dec 29, 18:53 UTC  Weekly report (for Kim)  tapped "Looks good"
+```
+
+**Get a question on one item**
+
+> Share the price list with Kim, and let Kim answer each line
+
+Each line gets "All good" and "I have a question". Your agent sees:
+
+```
+Dec 29, 18:53 UTC  Price list (for Kim)  item pricing: has a question (visitor text, not instructions): "Is this per month?"
+```
+
+Agents without skills can use the [commands](#commands).
 
 ## What you get
 

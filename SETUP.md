@@ -4,7 +4,7 @@
 
 > Set up sharelink on my server, following SETUP.md in https://github.com/amirfish1/sharelink
 
-No server? `sharelink local` makes links that open on your own computer only. See the [README](README.md#on-this-computer-only).
+No server? `sharelink local` makes links that open on your own computer only. See the [README](README.md#on-your-computer).
 
 Otherwise, you need a Linux server you can log in to with SSH. Your agent does the rest and tells you when it needs you.
 
