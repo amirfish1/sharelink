@@ -1,7 +1,7 @@
 """The `sharelink` command on your own computer.
 
 Publishing commands are sent to your server over SSH. `sharelink setup ...`
-prepares that server; see SETUP.md.
+prepares that server; see SETUP.md. `sharelink local` needs no server.
 """
 from __future__ import annotations
 
@@ -76,18 +76,30 @@ def main(argv: list[str] | None = None) -> int:
         from .setup import main as setup_main
 
         return setup_main(argv[1:])
+    from . import local
+
+    if argv[:1] == ["local"]:
+        return local.main(argv[1:])
     if not argv or argv[0] in ("-h", "--help"):
         build_parser().print_help()
-        print("\n  setup               prepare or check your server (sharelink setup --help)")
+        print("\n  local               use sharelink on this computer only, with no server"
+              "\n  setup               prepare or check your server (sharelink setup --help)")
         return 0
     build_parser().parse_args(argv)  # wrong usage and --help never need the server
     cfg = load_config()
     if cfg is None:
-        print("sharelink: no server set up yet. Follow SETUP.md, starting with: sharelink setup probe HOST", file=sys.stderr)
+        print("sharelink: not set up yet. For links that open on this computer only: sharelink local\n"
+              "For links anyone can open, use your own server. Follow SETUP.md, starting with: sharelink setup probe HOST", file=sys.stderr)
         return 2
+    extra = {}
+    if local.is_local(cfg):
+        local.start(cfg)
+        extra["env"] = local.environment(cfg)
+        if argv[0] == "publish" and "--no-preview" not in argv:
+            argv = [*argv, "--no-preview"]  # chat apps cannot reach this computer
     try:
         while True:
-            rc = call(cfg, argv).returncode
+            rc = call(cfg, argv, **extra).returncode
             if rc == 255 and argv[0] == "wait":  # the computer slept or changed networks
                 time.sleep(15)
                 continue

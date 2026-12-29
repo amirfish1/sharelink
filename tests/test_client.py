@@ -3,10 +3,12 @@ import contextlib
 import io
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
@@ -94,6 +96,68 @@ class RoundTrip(unittest.TestCase):
         rc, err = self.rpc({"argv": ["publish", "p", "--title", "t", "--for", "x"], "files": [{"index": 1, "name": "a.html", "size": 99}]}, b"short")
         self.assertEqual(rc, 2)
         self.assertIn("cut off", err)
+
+
+class ThisComputer(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.env = {**os.environ, "HOME": tmp.name, "PYTHONPATH": str(ROOT)}
+        for name in ("SHARELINK_CONFIG_DIR", "SHARELINK_HOME", "SHARELINK_BASE_URL"):
+            self.env.pop(name, None)
+        self.addCleanup(self.run_client, "local", "stop")
+        self.page = self.tmp / "page.html"
+        self.page.write_bytes(PAGE)
+
+    def run_client(self, *argv):
+        p = subprocess.run([sys.executable, "-m", "sharelink.client", *argv], capture_output=True, text=True, timeout=30, env=self.env)
+        return p.returncode, p.stdout, p.stderr
+
+    def config(self):
+        return json.loads((self.tmp / ".config/sharelink/config.json").read_text())
+
+    def test_publish_open_reply_and_restart(self):
+        self.assertIn("sharelink local", self.run_client("list")[2])
+        rc, out, err = self.run_client("local")
+        self.assertEqual(rc, 0, out + err)
+        rc, link, err = self.run_client("publish", str(self.page), "--title", "Plan", "--for", "me", "--button", "Yes")
+        link = link.strip()
+        self.assertEqual((rc, err), (0, ""))
+        self.assertTrue(link.startswith("http://127.0.0.1:"), link)
+        with urllib.request.urlopen(link + "/raw") as r:
+            self.assertEqual(r.read(), PAGE)
+        req = urllib.request.Request(link + "/reply", b'{"option":0}', {"Content-Type": "application/json"})
+        urllib.request.urlopen(req).close()
+        self.assertIn('tapped "Yes"', self.run_client("wait", link, "--timeout", "5s")[1])
+        self.assertIn("Stopped", self.run_client("local", "stop")[1])
+        with self.assertRaises(OSError):
+            urllib.request.urlopen(link, timeout=2)
+        self.assertEqual(self.run_client("list")[0], 0)  # any command starts it again
+        with urllib.request.urlopen(link) as r:
+            self.assertEqual(r.status, 200)
+
+    def test_another_program_on_the_port(self):
+        with socket.socket() as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                s.bind(("127.0.0.1", 8858))
+                s.listen()
+            except OSError:
+                pass  # already in use here, which is the same situation
+            self.assertEqual(self.run_client("local")[0], 0)
+            self.assertNotEqual(self.config()["port"], 8858)
+
+    def test_a_server_setup_is_not_replaced_silently(self):
+        folder = self.tmp / ".config/sharelink"
+        folder.mkdir(parents=True)
+        (folder / "config.json").write_text('{"host": "h", "base_url": "https://files.example.test", "transport": ["false"]}')
+        rc, out, _ = self.run_client("local")
+        self.assertEqual(rc, 1)
+        self.assertIn("sharelink setup connect h", out)
+        self.assertEqual(self.config()["host"], "h")
+        self.assertEqual(self.run_client("local", "--switch")[0], 0)
+        self.assertEqual(self.config()["via"], "this-computer")
 
 
 class Planning(unittest.TestCase):

@@ -14,4 +14,6 @@ for agent in .claude .codex; do
   for skill in sharelink sharelink-setup; do link "$root/skills/$skill" "$HOME/$agent/skills/$skill"; done
 done
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "Note: $HOME/.local/bin is not on your PATH. Use $HOME/.local/bin/sharelink, or add it." ;; esac
-echo "Next: sharelink setup probe HOST   (HOST is what you type after ssh; use 'local' on the server itself)"
+echo "Next, choose one:"
+echo "  sharelink local              links open on this computer only; no server needed"
+echo "  sharelink setup probe HOST   links anyone can open, from your server (HOST is what you type after ssh; use 'local' on the server itself)"

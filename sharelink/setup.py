@@ -352,6 +352,9 @@ def cmd_verify(a) -> int:
     if not cfg:
         print("Nothing is set up yet. Start with: sharelink setup probe HOST")
         return 1
+    if cfg.get("via") == "this-computer":
+        print("sharelink is set up for this computer only, so there is no server to check. To check it: sharelink local")
+        return 1
     p = call(cfg, ["ping"], capture_output=True)
     if p.returncode:
         print(f"BLOCKER: cannot publish to {cfg['host']}: {p.stderr.decode(errors='replace').strip()}\nNEXT: sharelink setup connect {cfg['host']}")

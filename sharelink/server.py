@@ -262,7 +262,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/robots.txt":
             return self.send(200, b"User-agent: *\nDisallow: /\n", "text/plain; charset=utf-8")
         if path == "/healthz":
-            return self.send(200, b"ok\n", "text/plain; charset=utf-8")
+            return self.send(200, f"ok {os.environ.get('SHARELINK_INSTANCE', '')}".strip().encode() + b"\n", "text/plain; charset=utf-8")
         if path == PRIVATE_PREVIEW_ROUTE:
             return self.send(200, PRIVATE_PREVIEW_IMAGE.read_bytes(), "image/jpeg", PREVIEW_IMAGE_HEADERS)
         f, sub, owner, err = self.parse()

@@ -1,6 +1,6 @@
 ---
 name: sharelink
-description: Use when something you made (HTML page, mockup, report, PDF, image, audio, video) should be opened by a person on their phone or sent to someone else, or when asked to "share a link", "send me this page" or "publish this".
+description: Use whenever someone asks for a link to something you made (HTML page, mockup, report, PDF, image, audio, video), says "send me a link", "share this", "send me this page" or "publish this", or wants reply buttons on it. Gives a real link instead of a file path, on this computer or from their own server.
 ---
 
 # Share something as a link
@@ -15,7 +15,9 @@ sharelink replies --new               # replies nobody has read yet
 sharelink list | show LINK | revoke LINK | delete LINK | expires LINK never | access LINK private
 ```
 
-If it says no server is set up, use the `sharelink-setup` skill.
+If it says it is not set up, ask which they want: links that open on this computer only (`sharelink local`, ready at once), or links that work on a phone and for other people (their own server, with the `sharelink-setup` skill).
+
+Links that start with `http://127.0.0.1` open on this computer only. Say so when you give one, and never offer it for a phone or another person. If such a link does not open, run `sharelink local`. If your sandbox stops background programs, have the person run it in their own terminal.
 
 - **Publishing is not sending.** Give the link to the person you work for. Message it to someone else only if asked to.
 - **Make one self-contained file.** Put images, styles, fonts and audio inside the HTML (data URIs). Pages cannot load anything from the internet unless you add `--external https://that.service`.

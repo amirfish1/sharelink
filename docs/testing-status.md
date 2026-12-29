@@ -5,6 +5,10 @@ Ubuntu 22.04 and Rocky Linux 9, a server with Caddy, with nginx or with Apache
 (left alone), sudo that needs a password, and an agent on the server itself
 (Ubuntu 24.04). The laptop commands were also tested on macOS.
 
+`sharelink local` is tested on Linux and macOS. Claude Code was given plain
+requests like the ones in the README and used the skill correctly, both with
+local links set up and with nothing set up. Codex has not been tried yet.
+
 Not tested yet:
 
 - A real server with a real domain and a Let's Encrypt certificate. The tests
