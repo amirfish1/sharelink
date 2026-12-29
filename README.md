@@ -45,7 +45,7 @@ sharelink revoke LINK
 
 ## What it runs on
 
-- **Server:** Linux with systemd. Tested from a blank start on Debian 12, Ubuntu 22.04 and 24.04, and Rocky Linux 9, and beside existing Caddy and nginx sites.
+- **Server:** Linux with systemd. Tested from a blank start on Debian 12, Ubuntu 22.04 and 24.04, and Rocky Linux 9, and beside existing Caddy and nginx sites. [What is not tested yet](docs/testing-status.md).
 - **Your computer:** macOS or Linux, with Python 3.9 or newer, and SSH. On Windows, use WSL.
 - No Python packages to install. Pillow, for preview pictures, is added on the server during setup.
 
