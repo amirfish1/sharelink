@@ -1,0 +1,9 @@
+#!/bin/sh
+# Works from any folder, and through a symlink.
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+done
+root=$(cd "$(dirname "$self")/.." && pwd)
+PYTHONPATH="$root" exec python3 -B -m sharelink.client "$@"

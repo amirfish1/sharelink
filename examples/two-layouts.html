@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two layouts</title>
+<style>
+:root{--ink:#1d2b28;--mute:#66756f;--line:#dbe3de;--bg:#f4f7f4;--a:#1f6f5c;--b:#e6f1ec;--c:#f7e3c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 18px 40px}h1{font-size:1.6rem;margin:0 0 4px}p{margin:0 0 18px;color:var(--mute)}
+.tabs{display:inline-flex;background:#e3eae6;border-radius:10px;padding:4px;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;color:var(--mute);padding:9px 16px;border-radius:7px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--a)}
+.view{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}[hidden]{display:none!important}
+.days{display:grid;grid-template-columns:repeat(5,1fr)}.day{padding:12px;border-right:1px solid var(--line);min-height:290px}.day:last-child{border:0}
+.day b,.row b{display:block;margin-bottom:10px}.e{background:var(--b);border-radius:7px;padding:8px 9px;margin-bottom:7px;font-size:.88rem}.e.o{background:var(--c)}.e span{display:block;color:var(--mute);font-size:.8rem}
+.row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:14px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row div{display:flex;flex-wrap:wrap;gap:7px}.row .e{margin:0;display:block;min-width:130px}
+@media(max-width:640px){.days{grid-template-columns:1fr}.day{min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body><main>
+<h1>Studio week: two layouts</h1><p>Flip between them, then tap a reply below. All names are made up.</p>
+<div class="tabs"><button aria-pressed="true" data-v="a">A: By day</button><button aria-pressed="false" data-v="b">B: By teacher</button></div>
+<div class="view" id="a"><div class="days"></div></div><div class="view" id="b" hidden></div></main>
+<script>
+var D=['Mon','Tue','Wed','Thu','Fri'],E=[[0,'9:00','Morning flow','Ana'],[0,'12:00','Private','Ben'],[1,'10:30','Beginners','Ana'],[1,'17:00','Strength','Cleo'],[2,'9:00','Morning flow','Ben'],[2,'11:00','Private','Cleo'],[2,'18:00','Stretch','Ana'],[3,'10:30','Beginners','Cleo'],[4,'9:00','Morning flow','Ana'],[4,'13:00','Private','Ben']];
+function card(e,s){return '<div class="e'+(e[2]=='Private'?' o':'')+'">'+e[2]+'<span>'+s+'</span></div>'}
+document.querySelector('.days').innerHTML=D.map(function(d,i){return '<div class="day"><b>'+d+'</b>'+E.filter(function(e){return e[0]==i}).map(function(e){return card(e,e[1]+' · '+e[3])}).join('')+'</div>'}).join('');
+document.getElementById('b').innerHTML=['Ana','Ben','Cleo'].map(function(t){return '<div class="row"><b>'+t+'</b><div>'+E.filter(function(e){return e[3]==t}).map(function(e){return card(e,D[e[0]]+' '+e[1])}).join('')+'</div></div>'}).join('');
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});['a','b'].forEach(function(v){document.getElementById(v).hidden=v!=b.dataset.v})}});
+</script></body></html>
