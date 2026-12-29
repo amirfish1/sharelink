@@ -17,7 +17,7 @@ sharelink list | show LINK | revoke LINK | delete LINK | expires LINK never | ac
 
 If it says it is not set up, ask which they want: links that open on this computer only (`sharelink local`, ready at once), or links that work on a phone and for other people (their own server, with the `sharelink-setup` skill).
 
-Links that start with `http://127.0.0.1` open on this computer only. Say so when you give one, and never offer it for a phone or another person. If such a link does not open, run `sharelink local`. If your sandbox stops background programs, have the person run it in their own terminal.
+Links that start with `http://127.0.0.1` open on this computer only. Say so when you give one, and never offer it for a phone or another person. If such a link does not open, run `sharelink local`. 
 
 - **Publishing is not sending.** Give the link to the person you work for. Message it to someone else only if asked to.
 - **Make one self-contained file.** Put images, styles, fonts and audio inside the HTML (data URIs). Pages cannot load anything from the internet unless you add `--external https://that.service`.
@@ -26,6 +26,8 @@ Links that start with `http://127.0.0.1` open on this computer only. Say so when
 - Allowed: html, pdf, png, jpg, gif, webp, mp3, m4a, wav, mp4 and txt, up to 50 MB.
 - Files that seem to contain passwords or keys are refused. Remove the secret; do not work around the check.
 - Before the person sends a private link to a chat, set what the chat may show with `--preview-title` and `--preview-description`.
+
+**In a sandbox (Codex):** `sharelink` needs the network, even for links on this computer. Ask for permission to run it outside the sandbox. If that is not possible, give the person the exact command to run in their own terminal.
 
 ## Getting replies
 

@@ -73,7 +73,8 @@ def start(cfg: dict) -> None:
         time.sleep(0.1)
     if p.poll() is None:
         p.terminate()
-    raise SystemExit(f"sharelink: could not start on {cfg['base_url']}. Another program may be using that port. Details: {log}")
+    raise SystemExit(f"sharelink: could not start on {cfg['base_url']}. Details: {log}\n"
+                     "If an agent ran this inside a sandbox (Codex does), allow this command to run outside it. Otherwise another program may be using the port.")
 
 
 def first_start() -> dict:

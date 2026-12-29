@@ -54,7 +54,13 @@ No domain? It can use a free address so you can try it. Those links stop working
 
 ## Examples
 
-Installing adds a skill to Claude Code and Codex, so you ask in plain words. If your agent was already open when you installed it, start a new session. The links below use a server; on your computer they start with `http://127.0.0.1:8858`.
+Installing adds a skill to Claude Code and Codex, so you ask in plain words. You can also type the command: `/sharelink` in Claude Code, `$sharelink` in Codex. For example:
+
+> /sharelink report.html for Kim, with a "Looks good" button
+
+Codex may ask to run `sharelink` outside its sandbox. It needs that to make links, so allow it.
+
+If your agent was already open when you installed it, start a new session. The links below use a server; on your computer they start with `http://127.0.0.1:8858`.
 
 **Look at something your agent made**
 

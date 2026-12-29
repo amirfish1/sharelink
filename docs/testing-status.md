@@ -7,7 +7,9 @@ Ubuntu 22.04 and Rocky Linux 9, a server with Caddy, with nginx or with Apache
 
 `sharelink local` is tested on Linux and macOS. Claude Code was given plain
 requests like the ones in the README and used the skill correctly, both with
-local links set up and with nothing set up. Codex has not been tried yet.
+local links set up and with nothing set up. `/sharelink` was tried in
+Claude Code and `$sharelink` in Codex. Codex's sandbox blocks publishing, so it
+was tested with the sandbox off; its permission prompt has not been tried.
 
 Not tested yet:
 
